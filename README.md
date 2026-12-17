@@ -1,8 +1,6 @@
-# Cookie Profile Switcher（多账号 Cookie 管理器）
+# Cookie Profile Switcher Plus（多账号 Cookie 管理器）
 
 为同一个网站保存多份 Cookie 配置，一键切换不同账号的登录态。适用于需要在同一浏览器里维护多个账号的普通用户，也适合授权范围内的安全测试。
-
-基于 [Cookie Profile Switcher](https://addons.mozilla.org/zh-CN/firefox/addon/cookieprofileswitcher/) 1.3.4（原作者 emerysteele，CC BY 4.0）重写交互与切换逻辑。
 
 > **🔥 必读：换账号时不要点网站的“退出登录”，点插件里的“清空本地 Cookie（不通知网站）”。详见下方[最重要的操作规则](#️-最重要的操作规则)。**
 
@@ -80,4 +78,4 @@
 
 ## 许可
 
-原项目基于 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。本修改版同样遵循 CC BY 4.0，保留原作者署名。
+[MIT License](LICENSE)

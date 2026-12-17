@@ -1,1 +1,26 @@
-{"applications": {"gecko": {"id": "emerysteele@gmail.com"}}, "name": "Cookie Profile Switcher", "version": "1.5.2", "description": "Store & Manage multiple cookie profiles per domain.", "permissions": ["cookies", "tabs", "http://*/*", "https://*/*", "storage"], "icons": {"16": "cookie_16.png", "48": "cookie_48.png", "128": "cookie_128.png", "256": "cookie.png"}, "options_page": "options.html", "browser_action": {"default_icon": "cookie.png", "default_popup": "profiles.html"}, "background": {"scripts": ["background.js", "scripts/jquery-3.1.1.min.js"]}, "manifest_version": 2}
+{
+  "applications": {
+    "gecko": {
+      "id": "cookie-profile-switcher-plus@wangdefafaovo.github.io"
+    }
+  },
+  "name": "Cookie Profile Switcher Plus",
+  "version": "1.6.0",
+  "description": "为同一网站保存多份 Cookie 配置，一键切换多账号登录态。",
+  "permissions": ["cookies", "tabs", "http://*/*", "https://*/*", "storage"],
+  "icons": {
+    "16": "cookie_16.png",
+    "48": "cookie_48.png",
+    "128": "cookie_128.png",
+    "256": "cookie.png"
+  },
+  "options_page": "options.html",
+  "browser_action": {
+    "default_icon": "cookie.png",
+    "default_popup": "profiles.html"
+  },
+  "background": {
+    "scripts": ["background.js", "scripts/jquery-3.1.1.min.js"]
+  },
+  "manifest_version": 2
+}

@@ -66,7 +66,7 @@ function exportProfileData(){
 		else{
 			profile = JSON.parse(JSON.stringify(items.profiles));
 			var dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(JSON.stringify(profile, undefined, "\t"));
-			downloadURI(dataUri, "CookieProfileSwitcher.json");
+			downloadURI(dataUri, "cookie-profile-switcher-plus.json");
 		}
 	});
 }
@@ -81,13 +81,8 @@ function clearCookieData(){
 	});
 }
 
-function sendEmail() {
-    var emailUrl = "mailto:emerysteele@gmail.com?Subject=Cookie%20Profile%20Switcher%20-%20Feedback";
-    browser.tabs.create({ url: emailUrl }, function(tab) {
-        setTimeout(function() {
-            browser.tabs.remove(tab.id);
-        }, 500);
-    });
+function openIssues() {
+    browser.tabs.create({ url: "https://github.com/wangdefafaovo/cookie-profile-switcher/issues" });
 }
 
 function syntaxHighlight(json) {
@@ -144,7 +139,7 @@ document.addEventListener('DOMContentLoaded', function() {
   document.querySelector('#import-profile-data').addEventListener('click', function(){$('#import-profile-data-input').click();});
   document.querySelector('#import-profile-data-input').addEventListener('change', importProfileData);
   document.querySelector('#export-profile-data').addEventListener('click', exportProfileData);
-  document.querySelector('#send-email').addEventListener('click', sendEmail);
+  document.querySelector('#send-email') && document.querySelector('#send-email').addEventListener('click', openIssues);
   //document.querySelector('#profileCreate_button').addEventListener('click', newProfile);
   //document.body.addEventListener('click', focusFilter);
   //document.querySelector('#remove_button').addEventListener('click', removeAll);

@@ -17,11 +17,9 @@
 
 <body onbeforeunload="">
 	<div class="container">
-		<h1><img src="cookie.png" alt="" style="width: 64px; height: 64px;" /> Cookie Profile Switcher</h1>
+		<h1><img src="cookie.png" alt="" style="width: 64px; height: 64px;" /> Cookie Profile Switcher Plus</h1>
 		
-		<a id="donate-button" href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=MNLRFA5B6CB4N" target="_blank"><img src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" alt="Donate" alt="PayPal - The safer, easier way to pay online!"/></a>
 		
-
 		<hr />
 		
 		<!--<div class="alert alert-warning">
@@ -39,22 +37,22 @@
 					<fieldset>
 						<legend data-message="settingsGroupAbout">About</legend>
 						
-						<p>Cookie Profile Switcher allows you to easily manage multiple cookie sessions for all of your websites! No more logging out & logging in, just to switch your user profile. This is a MUST have for people who manage multiple social media profiles, emails or eCommerce accounts. Simply create a new profile in the extension, login to your user account, then you can switch between your profiles with ease.</p>
-						<p>If you've got questions, bugs to report or requests for new features, please contact me via email at <a href="#" id="send-email">emerysteele@gmail.com</a></p>
+						<p>Cookie Profile Switcher Plus 可以为同一个网站保存多份 Cookie 配置，一键切换不同账号的登录态，免去反复退出、登录的麻烦。适合需要管理多个社媒、邮箱或电商账号的用户。在插件里新建配置并登录对应账号后，即可随时切换。</p>
+						<p>问题反馈与功能建议请前往 <a href="https://github.com/wangdefafaovo/cookie-profile-switcher/issues" target="_blank">GitHub Issues</a>。</p>
 						
 						<br >
-						<h4>How it Works</h4>
+						<h4>工作原理</h4>
 						
-						<p>The extension at it's core is fairly simple. It takes advantage of Google Chrome Extension's cookie & storage APIs. When a new profile is created, the profile name is stored in Google Chrome's local storage. Then when you switch to another profile, the cookie data for the website on the active tab is saved to the previous profile; And the cookie data from the local storage is loaded into the cookie store, effectively swapping the cookies.</p>
+						<p>插件使用 Firefox 的 cookies 与 storage API。切换配置时，先把当前网站生效的 Cookie 保存到当前配置，再从本地存储读取目标配置的 Cookie 写回浏览器，从而完成账号切换。</p>
 						
 						<br>
 						
 						
-						<h4>License Info</h4>
+						<h4>许可信息</h4>
 						
-						<p>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 License</a>.</p>
+						<p>本作品采用 <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 License</a> 许可。</p>
 						
-						<p>This extension uses the following open-source projects:</p>
+						<p>本插件使用了以下开源项目：</p>
 						
 						<ul>
 							<li><a href="https://jquery.com/" target="_blank">jQuery</a></li>
@@ -63,8 +61,8 @@
 							<li><a href="https://github.com/showdownjs/showdown" target="_blank">Showdown</a></li>
 						</ul>
 						<br >
-						<h4>Analytics</h4>
-						<p>This extension uses Google Analytics to gather a small amount of anonymous usage data. This data includes: browser version, number of sessions per user, and average session length. Personal information like your profile or cookie data will <b>not</b> be tracked. Ever. The usage information is used to improve the usability of extension & help with bug fixes.</p>
+						<h4>隐私</h4>
+						<p>本插件不收集、不上传任何数据。所有配置与 Cookie 仅保存在你的浏览器本地。</p>
 						
 					</fieldset>
 				</div>
