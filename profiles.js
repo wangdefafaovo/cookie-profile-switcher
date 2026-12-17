@@ -194,6 +194,48 @@ function accountIdentity(cookies) {
   return null;
 }
 
+function cookieSignature(cookies) {
+  return (cookies || []).map(function(cookie) {
+    return [cookie.name, cookie.domain || '', cookie.path || '/', cookie.value || ''].join('\u0001');
+  }).sort().join('\u0002');
+}
+
+// Group saved profiles that hold the same account (same id cookie, or an identical
+// cookie set when the site exposes no id). Returns { id: [profileName, ...] }.
+function duplicateGroups() {
+  var groups = {};
+  Object.keys(domainProfile.profileData).forEach(function(name) {
+    var cookies = domainProfile.profileData[name] || [];
+    var id = accountIdentity(cookies);
+    var key = id !== null ? 'id:' + id : 'sig:' + cookieSignature(cookies);
+    (groups[key] = groups[key] || []).push(name);
+  });
+  var dupes = {};
+  Object.keys(groups).forEach(function(key) {
+    if (groups[key].length > 1) dupes[key] = groups[key];
+  });
+  return dupes;
+}
+
+// The profile that should survive a duplicate cleanup: the one with the most cookies
+// (most complete snapshot); on a tie prefer the live account, then the last selected.
+function keeperOf(names) {
+  var liveId = accountIdentity(liveCookies);
+  var best = names[0];
+  var bestLen = (domainProfile.profileData[best] || []).length;
+  var liveMatch = null;
+  var currentMatch = null;
+  names.forEach(function(name) {
+    var len = (domainProfile.profileData[name] || []).length;
+    if (len > bestLen) { best = name; bestLen = len; }
+    if (liveId !== null && liveMatch === null && accountIdentity(domainProfile.profileData[name]) === liveId) liveMatch = name;
+    if (currentMatch === null && name === domainProfile.currentProfile) currentMatch = name;
+  });
+  if (liveMatch !== null && (domainProfile.profileData[liveMatch] || []).length === bestLen) return liveMatch;
+  if (currentMatch !== null && (domainProfile.profileData[currentMatch] || []).length === bestLen) return currentMatch;
+  return best;
+}
+
 function renderProfiles() {
   var list = document.getElementById('profileList');
   list.textContent = '';
@@ -227,6 +269,15 @@ function renderProfiles() {
     showStatus('浏览器当前登录的是“' + (liveName || '未知账号') + '”，尚未保存为配置。点“保存当前”即可存下。', false);
   }
 
+  var dupes = duplicateGroups();
+  var duplicateNames = {};
+  Object.keys(dupes).forEach(function(key) {
+    var keeper = keeperOf(dupes[key]);
+    dupes[key].forEach(function(name) {
+      if (name !== keeper) duplicateNames[name] = keeper;
+    });
+  });
+
   Object.keys(domainProfile.profileData).forEach(function(name) {
     var row = document.createElement('div');
     row.className = 'profile' + (name === matchedProfile ? ' active' : '');
@@ -245,6 +296,13 @@ function renderProfiles() {
       badge.textContent = '当前';
       title.appendChild(badge);
     }
+    if (duplicateNames[name]) {
+      var dupeBadge = document.createElement('span');
+      dupeBadge.className = 'badge';
+      dupeBadge.style.color = '#b42318';
+      dupeBadge.textContent = '重复';
+      title.appendChild(dupeBadge);
+    }
     row.appendChild(title);
 
     var actions = document.createElement('div');
@@ -257,6 +315,41 @@ function renderProfiles() {
     row.appendChild(actions);
     list.appendChild(row);
   });
+
+  var dupeNames = Object.keys(duplicateNames);
+  if (dupeNames.length > 0) {
+    showStatus('发现 ' + dupeNames.length + ' 份重复配置（同一账号保存了多次），可点下方按钮清理，只保留 Cookie 最全的一份。', false);
+    var cleanup = document.createElement('button');
+    cleanup.type = 'button';
+    cleanup.className = 'secondary';
+    cleanup.id = 'dedupeButton';
+    cleanup.textContent = '清理重复配置（保留最全的一份）';
+    cleanup.addEventListener('click', function() { removeDuplicates(duplicateNames); });
+    list.appendChild(cleanup);
+  }
+}
+
+async function removeDuplicates(duplicateNames) {
+  if (busy) return;
+  var count = Object.keys(duplicateNames).length;
+  if (!window.confirm('将删除 ' + count + ' 份重复配置，每个账号只保留 Cookie 最全的一份。\n\n不会删除浏览器里的 Cookie，也不会影响当前登录。是否继续？')) return;
+  setBusy(true);
+  try {
+    Object.keys(duplicateNames).forEach(function(name) {
+      if (name !== domainProfile.currentProfile) delete domainProfile.profileData[name];
+    });
+    // If the active profile itself was a duplicate, move to its keeper before deleting.
+    if (duplicateNames[domainProfile.currentProfile]) {
+      domainProfile.currentProfile = duplicateNames[domainProfile.currentProfile];
+    }
+    await saveProfiles();
+    renderProfiles();
+    showStatus('已清理 ' + count + ' 份重复配置。');
+  } catch (error) {
+    showStatus('清理失败：' + error.message, true);
+  } finally {
+    setBusy(false);
+  }
 }
 
 function makeButton(label, action, name, extraClass) {
@@ -285,6 +378,31 @@ async function createProfile(event) {
   try {
     var currentCookies = await getSiteCookies();
     liveCookies = currentCookies;
+    var liveId = accountIdentity(currentCookies);
+
+    // Same account already saved under another name: update that profile instead of
+    // stacking a duplicate entry.
+    var sameAccount = null;
+    if (liveId !== null) {
+      Object.keys(domainProfile.profileData).forEach(function(existing) {
+        if (sameAccount === null && existing !== name && accountIdentity(domainProfile.profileData[existing]) === liveId) {
+          sameAccount = existing;
+        }
+      });
+    }
+    if (sameAccount !== null) {
+      var message = '当前登录的账号已保存为配置“' + sameAccount + '”。\n\n确定：覆盖更新该配置\n取消：仍以“' + name + '”另存一份';
+      if (window.confirm(message)) {
+        domainProfile.profileData[sameAccount] = currentCookies;
+        domainProfile.currentProfile = sameAccount;
+        await saveProfiles();
+        input.value = '';
+        renderProfiles();
+        showStatus('已更新配置“' + sameAccount + '”（' + currentCookies.length + ' 条 Cookie）。');
+        return;
+      }
+    }
+
     domainProfile.profileData[name] = currentCookies;
     // Saving a snapshot of the live session means this profile is now the active one;
     // otherwise the next switch would overwrite it with whatever is live.
