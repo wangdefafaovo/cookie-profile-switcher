@@ -1,0 +1,17 @@
+Cookie Profile Switcher — Firefox extension
+
+Original work Copyright (c) 2012-2018 emerysteele
+https://addons.mozilla.org/firefox/addon/cookieprofileswitcher/
+Licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Modifications Copyright (c) 2026 wangdefafaovo
+- Rewritten popup UI and profile management (save/switch/rename/delete)
+- Exact-host profile keys instead of last-two-label domain grouping
+- Ordered, awaited cookie replacement with rollback on failure
+- Account identity detection to protect saved logins from being overwritten
+- "Clear local cookies without notifying the site" action
+
+This modified version is distributed under the same CC BY 4.0 license.
+You are free to share and adapt the material for any purpose, provided you
+give appropriate credit and indicate if changes were made.

@@ -1,0 +1,55 @@
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root { color-scheme: light dark; font: 14px/1.4 system-ui, sans-serif; }
+    body { box-sizing: border-box; margin: 0; width: 360px; min-width: 320px; color: CanvasText; background: Canvas; }
+    .header { padding: 15px 16px 12px; border-bottom: 1px solid color-mix(in srgb, CanvasText 15%, transparent); }
+    .eyebrow { margin: 0 0 3px; color: GrayText; font-size: 12px; }
+    h1 { margin: 0; font-size: 17px; overflow-wrap: anywhere; }
+    .current { margin-top: 7px; color: GrayText; font-size: 12px; }
+    main { padding: 12px 16px; }
+    .section-title { margin: 0 0 8px; font-size: 13px; }
+    #profileList { display: grid; gap: 7px; max-height: 290px; overflow-y: auto; }
+    .profile { display: flex; align-items: center; gap: 8px; padding: 9px; border: 1px solid color-mix(in srgb, CanvasText 17%, transparent); border-radius: 8px; }
+    .profile.active { border-color: #6a5acd; background: color-mix(in srgb, #6a5acd 12%, Canvas); }
+    .profile-name { min-width: 0; flex: 1; overflow-wrap: anywhere; font-weight: 600; }
+    .cookie-count { margin-left: 6px; color: GrayText; font-size: 11px; font-weight: 400; }
+    .badge { margin-left: 5px; color: #25834a; font-size: 11px; font-weight: 500; }
+    button, input { box-sizing: border-box; font: inherit; }
+    button { border: 1px solid color-mix(in srgb, CanvasText 25%, transparent); border-radius: 6px; padding: 5px 8px; color: CanvasText; background: ButtonFace; cursor: pointer; }
+    button:hover { filter: brightness(.94); }
+    button.danger { color: #b42318; }
+    .actions { display: flex; gap: 5px; }
+    .create { display: flex; gap: 7px; margin-top: 12px; }
+    .create input { min-width: 0; flex: 1; padding: 8px; border: 1px solid color-mix(in srgb, CanvasText 25%, transparent); border-radius: 6px; color: CanvasText; background: Canvas; }
+    .secondary { width: 100%; margin-top: 9px; }
+    .primary { border-color: #6a5acd; color: white; background: #6a5acd; }
+    #status { min-height: 18px; margin: 8px 0 0; color: GrayText; font-size: 12px; }
+    #status.error { color: #b42318; }
+    .footer { padding: 9px 16px; border-top: 1px solid color-mix(in srgb, CanvasText 15%, transparent); text-align: right; }
+    a { color: LinkText; text-decoration: none; }
+    .empty { padding: 12px; color: GrayText; text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <p class="eyebrow">Cookie 多账号管理器</p>
+    <h1 id="domain_label">正在读取网站…</h1>
+    <div class="current">当前配置：<strong id="profile_label">—</strong></div>
+  </header>
+  <main>
+    <h2 class="section-title">已保存的 Cookie 配置</h2>
+    <div id="profileList" aria-live="polite"></div>
+    <form id="createForm" class="create">
+      <input id="profileName_input" type="text" maxlength="80" placeholder="新配置名称，如：工作账号" autocomplete="off" required>
+      <button class="primary" type="submit">保存当前</button>
+    </form>
+    <button id="clearCookiesButton" type="button" class="secondary">清空本地 Cookie（不通知网站）</button>
+    <p id="status" role="status"></p>
+  </main>
+  <footer class="footer"><a href="options.html" target="_blank">数据备份与设置</a></footer>
+  <script src="profiles.js"></script>
+</body>
+</html>
