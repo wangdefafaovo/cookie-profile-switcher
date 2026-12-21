@@ -16,7 +16,13 @@
 
 ## 安装
 
-### 方式一：临时加载（开发/自用）
+### 方式一：从 AMO 安装（推荐）
+
+已上架 Mozilla Add-ons：[Cookie Profile Switcher Plus](https://addons.mozilla.org/addon/cookie-profile-switcher-plus/)
+
+用 Firefox 打开上面的链接，点 **“添加到 Firefox”** 即可安装，之后随版本自动更新。
+
+### 方式二：临时加载（开发/自用）
 
 1. 下载本仓库（Code → Download ZIP）并解压
 2. Firefox 地址栏打开 `about:debugging#/runtime/this-firefox`
@@ -25,11 +31,11 @@
 
 > 临时加载的扩展在 Firefox 重启后失效，需要重新加载。
 
-### 方式二：XPI 包
+### 方式三：XPI 包
 
-从 [Releases](../../releases) 下载 `cookie-profile-switcher.xpi`，在 `about:debugging` 中临时加载该文件。
+从 [Releases](../../releases) 下载 `cookie-profile-switcher-plus.xpi`，在 `about:debugging` 中临时加载该文件。
 
-> 修改版未经过 Mozilla 签名，正式版 Firefox 不允许永久安装未签名扩展。如需长期使用，可自行用 Firefox Developer Edition / Nightly 并开启 `xpinstall.signatures.required = false`，或提交 [AMO](https://addons.mozilla.org/developers/) 签名。
+> 本地打包的 XPI 未经过 Mozilla 签名，正式版 Firefox 不允许永久安装。日常使用请直接从 [AMO](https://addons.mozilla.org/addon/cookie-profile-switcher-plus/) 安装；仅开发调试时才用临时加载，或在 Developer Edition / Nightly 中开启 `xpinstall.signatures.required = false`。
 
 ## ⚠️ 最重要的操作规则
 
